@@ -203,7 +203,7 @@ webdav-server --fingerprint        # shows the admin port's certificate key
 
 ## Running it
 
-You need the [ASP.NET Core 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for the server, and the .NET 10 Desktop Runtime for the window. Download a zip from
+You need the [ASP.NET Core 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) or a later one for the server, and the .NET 10 Desktop Runtime or a later one for the window. Download a zip from
 [Releases](../../releases/latest), or take a file straight from [`public/`](public), which always holds the latest build:
 
 | File | What it is |

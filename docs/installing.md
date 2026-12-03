@@ -13,8 +13,8 @@
 
 | | |
 |---|---|
-| **The server** | the [ASP.NET Core 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0), on x64 Linux or Windows |
-| **The window** | the .NET 10 Desktop Runtime, on x64 Windows 10 or 11 |
+| **The server** | the [ASP.NET Core 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) or a later one, on x64 Linux or Windows |
+| **The window** | the .NET 10 Desktop Runtime or a later one, on x64 Windows 10 or 11 |
 | **On Linux** | OpenSSL 3 (`libssl.so.3`), which .NET uses for TLS. Fedora 45 and later come with OpenSSL 4, which .NET can't use yet: Fedora's own ASP.NET Core (`sudo dnf install aspnetcore-runtime-10.0`) brings OpenSSL 3 with it, and with any other .NET, install it with `sudo dnf install openssl3-libs`. Without it, the server says so and stops |
 | **`--install` on Linux** | systemd, and root |
 | **`--install` on Windows** | an administrator's prompt |

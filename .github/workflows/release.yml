@@ -32,7 +32,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
-          dotnet-version: 10.0.x
+          # .NET 10, which the programs target and the tests run on, and the .NET 11 SDK, which builds.
+          dotnet-version: |
+            10.0.x
+            11.0.x
       # The tests of the server run on both systems it runs on. The admin window is Windows only, and isn't part of them.
       - run: dotnet test --project tests/WebDavServer.Tests/WebDavServer.Tests.csproj
 
@@ -43,7 +46,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
-          dotnet-version: 10.0.x
+          # The .NET 11 SDK builds it, for .NET 10.
+          dotnet-version: 11.0.x
       - name: Publish
         shell: bash
         run: |
@@ -134,4 +138,4 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "webdav-server $VERSION" \
-            --notes "Built from $GITHUB_SHA on the deploy branch. webdav-server-linux-x64 and webdav-server-win-x64 are the server, and need the ASP.NET Core 10 Runtime. webdav-server-admin-win-x64 is the admin window, for Windows 10 and 11 on x64 PCs, and needs the .NET 10 Desktop Runtime (https://dotnet.microsoft.com/download/dotnet/10.0). The SHA-256 checksums are in SHA256SUMS."
+            --notes "Built from $GITHUB_SHA on the deploy branch. webdav-server-linux-x64 and webdav-server-win-x64 are the server, and need the ASP.NET Core 10 Runtime or a later one. webdav-server-admin-win-x64 is the admin window, for Windows 10 and 11 on x64 PCs, and needs the .NET 10 Desktop Runtime or a later one (https://dotnet.microsoft.com/download/dotnet/10.0). The SHA-256 checksums are in SHA256SUMS."
